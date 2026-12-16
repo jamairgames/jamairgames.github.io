@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kebijakan Privasi pkebun — JAMAIR</title>
+  <meta name="description" content="Kebijakan Privasi aplikasi pkebun: data lokal di perangkat, Google Sheets opsional, lokasi untuk cuaca, AdMob dengan UMP, dan cara menghapus data.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="images/jamairgames.png" type="image/png">
+</head>
+<body>
+
+<header class="site-header">
+  <a class="brand" href="index.html">
+    <img src="images/jamairgames.png" alt="Logo JAMAIRGAMES">
+    JAMAIR
+  </a>
+  <nav class="site-nav">
+    <a href="index.html#pengalaman-memasak">Pengalaman Memasak</a>
+    <a href="index.html#pkebun">pkebun</a>
+    <a href="terms-and-conditions.html">Syarat &amp; Ketentuan</a>
+  </nav>
+</header>
+
+<main class="legal">
+  <div class="sheet">
+    <a class="back-link" href="index.html">&larr; Kembali ke Beranda</a>
+    <h1>Kebijakan Privasi pkebun</h1>
+    <p class="updated">Terakhir diperbarui: 16 Desember 2026</p>
+
+    <h2>Ringkas</h2>
+    <p>pkebun tidak memiliki sistem akun dan tidak memiliki server sendiri. Data kebun Anda disimpan di perangkat Anda, kecuali Anda secara eksplisit menghubungkan Google Sheets. Pengembang (JAMAIR) tidak menerima, menyimpan, atau memiliki akses ke data kebun Anda di server pengembang.</p>
+    <ul>
+      <li><strong>Data di perangkat Anda</strong> — catatan kebun, pengaturan, metadata foto, dan antrean sinkronisasi disimpan dalam basis data SQLite lokal. Mencopot pemasangan aplikasi menghapus data lokal ini.</li>
+      <li><strong>Google Sheets (opsional)</strong> — Google Sign-In hanya digunakan setelah Anda memilih Google Sheets di Pengaturan. Akses dibatasi pada spreadsheet dan berkas yang dibuat pkebun (cakupan <code>spreadsheets</code> dan <code>drive.file</code>). Spreadsheet dan foto tersinkron berada di Google Drive Anda. Token masuk disimpan di penyimpanan aman perangkat.</li>
+      <li><strong>Lokasi dan cuaca</strong> — lokasi hanya diminta saat Anda mengetuk fitur cuaca dengan akurasi perkiraan (coarse). Latitude/longitude dikirim ke Open-Meteo (<code>api.open-meteo.com</code>) untuk prakiraan. Lokasi tidak disimpan pkebun dan tidak digunakan untuk periklanan.</li>
+      <li><strong>Foto</strong> — foto tanaman tetap di perangkat, atau di Google Drive saat sinkronisasi Sheets terhubung. Foto hanya disimpan ke galeri saat Anda mengetuk Simpan.</li>
+      <li><strong>Periklanan</strong> — iklan oleh Google AdMob; persetujuan diminta melalui UMP Google sebelum iklan ditampilkan bila diwajibkan. AdMob dapat menggunakan pengidentifikasi iklan sesuai kebijakan Google.</li>
+      <li><strong>Notifikasi dan pembelian</strong> — pengingat adalah notifikasi lokal. Pembelian Pro/donasi diproses Play Store / App Store; pkebun hanya menyimpan status Pro aktif di perangkat ini.</li>
+    </ul>
+
+    <h2>1. Data yang disimpan di perangkat</h2>
+    <p>pkebun menyimpan data berikut dalam basis data lokal (SQLite/Drift) di perangkat Anda:</p>
+    <ul>
+      <li>data tanaman dan catatan perawatannya (log aktivitas);</li>
+      <li>batch pupuk beserta jadwalnya;</li>
+      <li>data panen, inventaris, resep/campuran, dan tugas kalender;</li>
+      <li>pengaturan Anda (bahasa, mode tampilan, sumber data yang dipilih);</li>
+      <li>antrean sinkronisasi dan metadata foto;</li>
+      <li>status lokal fitur Pro (aktif/tidak) di perangkat ini.</li>
+    </ul>
+    <p>Data ini tidak dikirim ke server pengembang. Karena tidak ada akun dan tidak ada server pengembang, pengembang tidak dapat melihat, memulihkan, atau menghapus data lokal di perangkat Anda — kendali penuh ada pada Anda. Anda dapat mengekspor data dari aplikasi bila ingin membuat cadangan sendiri. Mencopot pemasangan aplikasi menghapus data lokal beserta basis data di perangkat.</p>
+
+    <h2>2. Google Sheets dan Google Drive (opsional)</h2>
+    <p>Google Sheets adalah fitur opsional. Aplikasi hanya meminta akses Google setelah Anda memilihnya sendiri di Pengaturan &rarr; Sumber Data.</p>
+    <ul>
+      <li>Akses dibatasi pada cakupan <code>spreadsheets</code> dan <code>drive.file</code>: pkebun hanya dapat membaca/menulis spreadsheet dan berkas yang dibuat oleh pkebun sendiri di Google Drive Anda.</li>
+      <li>Spreadsheet hasil sinkronisasi dan foto yang tersinkron berada di akun Google Drive Anda, bukan di server pengembang.</li>
+      <li>Token masuk Google disimpan di penyimpanan aman sistem operasi perangkat (<code>flutter_secure_storage</code>), bukan di basis data aplikasi biasa.</li>
+      <li>Anda dapat memutuskan koneksi kapan saja di Pengaturan &rarr; Sumber Data. Setelah diputus, pkebun tidak lagi menyinkronkan data ke Google Drive.</li>
+    </ul>
+
+    <h2>3. Foto</h2>
+    <p>Saat Anda menambahkan foto tanaman, foto diambil dengan kamera atau dipilih dari galeri — izin hanya diminta ketika fitur ini digunakan. Foto disimpan di perangkat, dan hanya disinkronkan ke Google Drive Anda bila sinkronisasi Sheets terhubung. Foto hanya disimpan ke galeri publik perangkat apabila Anda secara eksplisit mengetuk Simpan. Foto tidak digunakan untuk periklanan dan tidak dibagikan pengembang kepada pihak lain.</p>
+
+    <h2>4. Lokasi dan cuaca</h2>
+    <ul>
+      <li>Lokasi hanya diminta saat Anda mengetuk fitur cuaca, dengan akurasi perkiraan (coarse) — bukan lokasi presisi.</li>
+      <li>Koordinat latitude/longitude dikirim melalui HTTPS ke Open-Meteo (<code>api.open-meteo.com</code>) untuk mengambil prakiraan cuaca. Seperti layanan web lain, Open-Meteo juga menerima alamat IP koneksi Anda sesuai kebijakan mereka sendiri.</li>
+      <li>pkebun tidak menyimpan riwayat lokasi Anda, tidak menjual data lokasi, dan tidak menggunakannya untuk periklanan atau analitik.</li>
+      <li>Bila lokasi tidak tersedia, aplikasi dapat memakai koordinat kota default untuk prakiraan tanpa mengumpulkan lokasi Anda.</li>
+    </ul>
+
+    <h2>5. Periklanan (Google AdMob)</h2>
+    <p>Beberapa fitur menampilkan iklan dari Google AdMob. Bila diwajibkan di wilayah Anda, persetujuan akan diminta terlebih dahulu melalui formulir persetujuan Google (UMP) sebelum iklan dipersonalisasi ditampilkan, dan pilihan persetujuan Anda dihormati oleh Google. Google AdMob dapat memproses pengidentifikasi iklan (advertising ID) dan data perangkat sesuai kebijakan Google — lihat <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">policies.google.com/technologies/ads</a>. pkebun sendiri tidak menjual data pribadi pengguna.</p>
+
+    <h2>6. Notifikasi</h2>
+    <p>Pengingat batch dan jadwal adalah notifikasi lokal yang dijadwalkan dan ditampilkan oleh perangkat Anda sendiri. Tidak ada server pengembang yang mengirim push notification, dan tidak ada token notifikasi yang dikumpulkan pengembang.</p>
+
+    <h2>7. Pembelian</h2>
+    <p>Pembelian Pro (sekali bayar) dan donasi diproses oleh Play Store / App Store, termasuk pembayaran dan verifikasi transaksinya. pkebun hanya menyimpan status Pro aktif di perangkat ini. Tombol Pulihkan/Pemulihan tersedia di Paywall dan Pengaturan untuk memulihkan pembelian pada perangkat yang sama dengan akun toko yang sama. Pengembalian dana (refund) mengikuti kebijakan toko tempat Anda membeli.</p>
+
+    <h2>8. Penyimpanan, retensi, dan keamanan</h2>
+    <ul>
+      <li>Data lokal disimpan selama aplikasi terpasang di perangkat Anda.</li>
+      <li>Data di Google Drive disimpan di akun Anda sampai Anda menghapusnya atau sampai spreadsheet/berkas tersebut Anda hapus dari Drive.</li>
+      <li>Komunikasi dengan Google (Drive/Sheets), Open-Meteo, dan AdMob dilakukan melalui HTTPS.</li>
+      <li>Token masuk Google disimpan di penyimpanan aman sistem operasi perangkat.</li>
+    </ul>
+
+    <h2>9. Menghapus data Anda</h2>
+    <p>Tidak ada akun pkebun yang bisa dihapus, karena pkebun tidak memiliki akun pengguna. Untuk menghapus data Anda:</p>
+    <ol>
+      <li><strong>Data tersinkron:</strong> putuskan Google Sheets (Pengaturan &rarr; Sumber Data), lalu hapus spreadsheet dan berkas buatan pkebun dari Google Drive Anda. Anda juga dapat mencabut akses aplikasi melalui pengaturan akun Google Anda.</li>
+      <li><strong>Data lokal:</strong> ekspor data terlebih dahulu bila perlu, lalu copot pemasangan aplikasi. Mencopot pemasangan menghapus basis data lokal di perangkat.</li>
+      <li><strong>Foto di Drive:</strong> hapus berkas foto terkait dari Google Drive Anda bila sudah tersinkron.</li>
+    </ol>
+
+    <h2>10. Perubahan kebijakan ini</h2>
+    <p>Kebijakan ini dapat diperbarui dari waktu ke waktu. Versi terbaru selalu tersedia di halaman ini dan di dalam aplikasi. Perubahan material akan diumumkan di aplikasi sebelum berlaku.</p>
+
+    <h2>11. Kontak</h2>
+    <p>Pertanyaan tentang privasi atau penghapusan data: <a href="mailto:halojamair@gmail.com">halojamair@gmail.com</a></p>
+  </div>
+</main>
+
+<footer>
+  <div class="foot-links">
+    <a href="index.html">Beranda</a>
+    <a href="privacy-policy.html">Privacy Policy</a>
+    <a href="terms-and-conditions.html">Terms</a>
+  </div>
+  <p>&copy; 2026 JAMAIR — pkebun</p>
+</footer>
+
+</body>
+</html>
