@@ -214,8 +214,22 @@ img { max-width: 100%; display: block; }
   color: var(--sunset);
 }
 
+.hero .slogan {
+  margin: 28px auto 0;
+  max-width: 56rem;
+  font-size: clamp(1.1rem, 2.4vw, 1.55rem);
+  line-height: 1.45;
+  font-weight: 600;
+  color: #374151;
+  text-shadow: 0 1px 10px rgba(255, 247, 228, 0.9), 0 0 3px rgba(255, 247, 228, 0.85);
+}
+.hero .slogan strong {
+  color: var(--maroon);
+  font-weight: 800;
+}
+
 .hero p.lead {
-  margin: 40px auto 0;
+  margin: 20px auto 0;
   max-width: 56rem;
   color: #374151;
   font-size: clamp(1.25rem, 2.6vw, 1.75rem);
